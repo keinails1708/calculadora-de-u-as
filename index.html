@@ -1,311 +1,343 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Calculadora de uñas</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5e8e6">
+<title>Keilany Nails</title>
 <style>
-    * {
-        box-sizing: border-box;
-    }
-
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background: #f8f3f0;
-        color: #292929;
-    }
-
-    .contenedor {
-        max-width: 500px;
-        margin: 0 auto;
-        padding: 25px 18px 40px;
-    }
-
-    .tarjeta {
-        background: white;
-        border-radius: 22px;
-        padding: 25px;
-        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-    }
-
-    h1 {
-        text-align: center;
-        margin-top: 0;
-        font-size: 28px;
-        color: #2b2b2b;
-    }
-
-    .subtitulo {
-        text-align: center;
-        color: #777;
-        margin-bottom: 25px;
-    }
-
-    .seccion {
-        margin-top: 22px;
-    }
-
-    .seccion h2 {
-        font-size: 17px;
-        margin-bottom: 12px;
-    }
-
-    label {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        padding: 13px 0;
-        border-bottom: 1px solid #eee;
-        cursor: pointer;
-    }
-
-    input[type="checkbox"] {
-        width: 20px;
-        height: 20px;
-        accent-color: #b88b9b;
-    }
-
-    .precio {
-        color: #777;
-        white-space: nowrap;
-    }
-
-    .cantidad {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-top: 18px;
-        padding: 15px;
-        background: #faf7f5;
-        border-radius: 14px;
-    }
-
-    .cantidad input {
-        width: 70px;
-        padding: 9px;
-        border: 1px solid #ddd;
-        border-radius: 10px;
-        text-align: center;
-        font-size: 16px;
-    }
-
-    .resultado {
-        margin-top: 25px;
-        padding: 20px;
-        border-radius: 17px;
-        background: #292929;
-        color: white;
-        text-align: center;
-    }
-
-    .resultado p {
-        margin: 7px 0;
-    }
-
-    .total {
-        font-size: 30px;
-        font-weight: bold;
-        margin-top: 10px;
-    }
-
-    button {
-        width: 100%;
-        margin-top: 18px;
-        padding: 14px;
-        border: none;
-        border-radius: 13px;
-        background: #b88b9b;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        cursor: pointer;
-    }
-
-    button:active {
-        transform: scale(0.98);
-    }
-
-    .nota {
-        text-align: center;
-        font-size: 12px;
-        color: #888;
-        margin-top: 18px;
-    }
+:root {
+ --pink:#d5aab5;
+ --light:#f8eeee;
+ --nude:#f7f1eb;
+ --gold:#b99a68;
+ --dark:#493d3d;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--nude);color:var(--dark);
+ font-family:Arial,sans-serif;
+}
+header{
+ background:linear-gradient(135deg,#f4e2e3,#ead4d0);
+ text-align:center;padding:30px 15px;
+}
+header h1{margin:0;font-size:27px;letter-spacing:2px}
+header p{font-size:11px;letter-spacing:3px;margin:9px 0 0}
+main{max-width:560px;margin:auto;padding:16px}
+.card{
+ background:white;border-radius:18px;padding:19px;
+ margin-bottom:15px;box-shadow:0 4px 15px #0000000b;
+}
+h2{font-size:17px;margin:0 0 15px}
+label{font-size:13px}
+select,input{
+ width:100%;padding:12px;border:1px solid #e8dada;
+ border-radius:10px;background:white;color:var(--dark);
+ font-size:15px;
+}
+.service-price{
+ display:flex;justify-content:space-between;
+ background:var(--light);padding:13px;
+ border-radius:10px;margin-top:12px;font-weight:bold;
+ font-size:14px;
+}
+.extra{
+ display:grid;grid-template-columns:1fr 105px;
+ gap:12px;align-items:center;padding:12px 0;
+ border-bottom:1px solid #f1e9e7;
+}
+.extra-name{font-size:14px}
+.extra-price{font-size:11px;color:#987e7e;margin-top:5px}
+.quantity-label{font-size:10px;color:#987e7e;margin-bottom:5px}
+.extra input{text-align:center;padding:9px}
+.total-box{
+ background:var(--dark);color:white;text-align:center;
+ border-radius:17px;padding:23px;
+}
+.total-box small{letter-spacing:2px;color:#ead7d8}
+#total{font-size:34px;font-weight:bold;margin-top:10px}
+#breakdown{font-size:12px;color:#ead7d8;margin-top:10px}
+button{
+ width:100%;border:0;border-radius:12px;padding:14px;
+ font-size:14px;font-weight:bold;cursor:pointer;margin-top:11px;
+}
+.primary{background:var(--pink);color:white}
+.secondary{background:var(--light);color:#755b61}
+.gold{background:#eee5d5;color:#705a37}
+.settings{display:none}
+.settings.open{display:block}
+.price-setting{
+ display:grid;grid-template-columns:1fr 120px;
+ gap:10px;align-items:center;padding:9px 0;
+ border-bottom:1px solid #eee;
+}
+.price-setting span{font-size:12px}
+.price-setting input{padding:9px}
+.note{text-align:center;color:#a18c89;font-size:11px;margin:18px}
 </style>
 </head>
-
 <body>
 
-<div class="contenedor">
+<header>
+ <h1>♡ KEILANY NAILS ♡</h1>
+ <p>CALCULADORA DE SERVICIOS</p>
+</header>
 
-    <div class="tarjeta">
+<main>
+ <section class="card">
+  <h2>💅 Servicio principal</h2>
+  <label for="service">Selecciona el servicio</label>
+  <select id="service"></select>
+  <div class="service-price">
+   <span>Precio del servicio</span>
+   <span id="servicePrice">$0</span>
+  </div>
+ </section>
 
-        <h1>💅 Calculadora de uñas</h1>
+ <section class="card">
+  <h2>✨ Extras y adicionales</h2>
+  <div id="extras"></div>
+ </section>
 
-        <div class="subtitulo">
-            Calcula el valor de tu servicio fácilmente
-        </div>
+ <section class="total-box">
+  <small>TOTAL A COBRAR</small>
+  <div id="total">$0</div>
+  <div id="breakdown"></div>
+ </section>
 
-        <div class="seccion">
+ <button class="primary" onclick="resetCalculator()">
+  ↻ Nueva cuenta
+ </button>
 
-            <h2>Servicio principal</h2>
+ <button class="gold" onclick="toggleSettings()">
+  ⚙️ Ajustes y precios
+ </button>
 
-            <label>
-                <span>
-                    <input type="checkbox" id="semipermanente" checked>
-                    Semipermanente
-                </span>
+ <section class="card settings" id="settings">
+  <h2>⚙️ Administrar tarifas</h2>
+  <p style="font-size:12px;color:#927b7b">
+   Modifica tus tarifas y guárdalas para futuras cuentas.
+  </p>
+  <h3 style="font-size:14px">Servicios</h3>
+  <div id="serviceSettings"></div>
+  <h3 style="font-size:14px;margin-top:20px">Extras</h3>
+  <div id="extraSettings"></div>
+  <button class="primary" onclick="savePrices()">Guardar precios</button>
+  <button class="secondary" onclick="toggleSettings()">Cerrar ajustes</button>
+ </section>
 
-                <span class="precio">$50.000</span>
-            </label>
-
-        </div>
-
-
-        <div class="seccion">
-
-            <h2>Extras</h2>
-
-            <label>
-                <span>
-                    <input type="checkbox" class="extra" data-precio="5000">
-                    Retiro de producto
-                </span>
-
-                <span class="precio">$5.000</span>
-            </label>
-
-
-            <label>
-                <span>
-                    <input type="checkbox" class="extra" data-precio="5000">
-                    Francesa
-                </span>
-
-                <span class="precio">$5.000</span>
-            </label>
-
-
-            <label>
-                <span>
-                    <input type="checkbox" class="extra" data-precio="3000">
-                    Diseño sencillo
-                </span>
-
-                <span class="precio">$3.000</span>
-            </label>
-
-
-            <label>
-                <span>
-                    <input type="checkbox" class="extra" data-precio="7000">
-                    Diseño elaborado
-                </span>
-
-                <span class="precio">$7.000</span>
-            </label>
-
-
-            <label>
-                <span>
-                    <input type="checkbox" class="extra" data-precio="5000">
-                    Reparación de uña
-                </span>
-
-                <span class="precio">$5.000</span>
-            </label>
-
-        </div>
-
-
-        <div class="cantidad">
-
-            <span>Cantidad de servicios</span>
-
-            <input
-                type="number"
-                id="cantidad"
-                min="1"
-                value="1"
-            >
-
-        </div>
-
-
-        <div class="resultado">
-
-            <p>Total del servicio</p>
-
-            <div class="total" id="total">
-                $50.000
-            </div>
-
-        </div>
-
-
-        <button onclick="calcular()">
-            Calcular total
-        </button>
-
-
-        <div class="nota">
-            Los precios pueden modificarse directamente en el código.
-        </div>
-
-    </div>
-
-</div>
-
+ <p class="note">Keilany Nails · Hecho con cariño ♡</p>
+</main>
 
 <script>
+const defaults = {
+ services: {
+  "Retiro de producto":10000,
+  "Uña adicional":10000,
+  "Semipermanente":50000,
+  "Capping":65000,
+  "Dipping":70000,
+  "Press On":90000,
+  "Polygel esculpido":100000,
+  "Acrílico esculpido":110000,
+  "Retoque Press On":75000,
+  "Retoque Polygel":85000,
+  "Retoque acrílico":85000,
+  "Forrado Polygel":90000,
+  "Forrado acrílico":95000
+ },
+ extras: {
+  "Gema":100,
+  "Relieve":500,
+  "3D":12000,
+  "Efecto fantasía":1000,
+  "Largo":10000,
+  "Encapsulado":2000,
+  "Baby boomer":1000,
+  "Pedrería":0
+ }
+};
 
-function calcular() {
+let prices;
 
-    let precioBase = 50000;
-
-    let cantidad = parseInt(
-        document.getElementById("cantidad").value
-    );
-
-    if (isNaN(cantidad) || cantidad < 1) {
-        cantidad = 1;
-    }
-
-    let extras = 0;
-
-    document.querySelectorAll(".extra").forEach(function(extra) {
-
-        if (extra.checked) {
-            extras += parseInt(extra.dataset.precio);
-        }
-
-    });
-
-    let totalPorServicio = precioBase + extras;
-
-    let totalFinal = totalPorServicio * cantidad;
-
-    document.getElementById("total").innerText =
-        "$" + totalFinal.toLocaleString("es-CO");
-
+try {
+ const stored = localStorage.getItem("keilanyPrices");
+ prices = stored ? JSON.parse(stored) : JSON.parse(JSON.stringify(defaults));
+ if (!prices.services || !prices.extras) throw new Error();
+} catch(e) {
+ prices = JSON.parse(JSON.stringify(defaults));
 }
 
-document.querySelectorAll("input").forEach(function(input) {
+const units = {
+ "Gema":"pieza",
+ "Relieve":"uña",
+ "3D":"uña",
+ "Efecto fantasía":"uña",
+ "Largo":"número",
+ "Encapsulado":"uña",
+ "Baby boomer":"uña",
+ "Pedrería":"pieza"
+};
 
-    input.addEventListener("change", calcular);
+function money(value) {
+ return "$" + Number(value).toLocaleString("es-CO");
+}
 
-});
+function renderServices() {
+ const select = document.getElementById("service");
+ select.innerHTML = "";
 
-document.getElementById("cantidad").addEventListener(
-    "input",
-    calcular
-);
+ Object.keys(prices.services).forEach(name => {
+  const option = document.createElement("option");
+  option.value = name;
+  option.textContent = name;
+  select.appendChild(option);
+ });
 
+ select.addEventListener("change",calculate);
+}
+
+function renderExtras() {
+ const container = document.getElementById("extras");
+ container.innerHTML = "";
+
+ Object.keys(prices.extras).forEach((name,i) => {
+  const div = document.createElement("div");
+  div.className = "extra";
+  div.innerHTML = `
+   <div>
+    <div class="extra-name">${name}</div>
+    <div class="extra-price" id="price-${i}"></div>
+   </div>
+   <div>
+    <div class="quantity-label">CANTIDAD</div>
+    <input type="number" min="0" step="1" value="0"
+     class="quantity" data-name="${name}">
+   </div>
+  `;
+  container.appendChild(div);
+ });
+
+ document.querySelectorAll(".quantity").forEach(input => {
+  input.addEventListener("input",calculate);
+ });
+
+ updateExtraLabels();
+}
+
+function updateExtraLabels() {
+ Object.keys(prices.extras).forEach((name,i) => {
+  document.getElementById("price-"+i).textContent =
+   money(prices.extras[name])+" / "+units[name];
+ });
+}
+
+function calculate() {
+ const service = document.getElementById("service").value;
+ let base = prices.services[service] || 0;
+ let extrasTotal = 0;
+ let details = [];
+
+ document.getElementById("servicePrice").textContent = money(base);
+
+ document.querySelectorAll(".quantity").forEach(input => {
+  const quantity = Math.max(0,Math.floor(Number(input.value) || 0));
+  const name = input.dataset.name;
+  const subtotal = quantity * prices.extras[name];
+
+  extrasTotal += subtotal;
+
+  if(quantity > 0) {
+   details.push(name+": "+money(subtotal));
+  }
+ });
+
+ document.getElementById("total").textContent =
+  money(base+extrasTotal);
+
+ document.getElementById("breakdown").textContent =
+  details.length ? "Extras: "+details.join(" · ") : "Sin extras seleccionados";
+}
+
+function resetCalculator() {
+ document.querySelectorAll(".quantity").forEach(input => {
+  input.value = 0;
+ });
+ document.getElementById("service").selectedIndex = 0;
+ calculate();
+}
+
+function toggleSettings() {
+ const section = document.getElementById("settings");
+ section.classList.toggle("open");
+ if(section.classList.contains("open")) renderSettings();
+}
+
+function makePriceInput(name,price,type) {
+ const div = document.createElement("div");
+ div.className = "price-setting";
+
+ const label = document.createElement("span");
+ label.textContent = name;
+
+ const input = document.createElement("input");
+ input.type = "number";
+ input.min = "0";
+ input.step = "100";
+ input.value = price;
+ input.dataset.name = name;
+ input.dataset.type = type;
+
+ div.append(label,input);
+ return div;
+}
+
+function renderSettings() {
+ const services = document.getElementById("serviceSettings");
+ const extras = document.getElementById("extraSettings");
+
+ services.innerHTML = "";
+ extras.innerHTML = "";
+
+ Object.entries(prices.services).forEach(([name,price]) => {
+  services.appendChild(makePriceInput(name,price,"services"));
+ });
+
+ Object.entries(prices.extras).forEach(([name,price]) => {
+  extras.appendChild(makePriceInput(name,price,"extras"));
+ });
+}
+
+function savePrices() {
+ const inputs = document.querySelectorAll(".price-setting input");
+ const updated = JSON.parse(JSON.stringify(prices));
+
+ inputs.forEach(input => {
+  const value = Math.max(0,Number(input.value)||0);
+  updated[input.dataset.type][input.dataset.name] = value;
+ });
+
+ prices = updated;
+
+ try {
+  localStorage.setItem("keilanyPrices",JSON.stringify(prices));
+ } catch(e) {
+  alert("No se pudieron guardar los precios en este dispositivo.");
+  return;
+ }
+
+ renderServices();
+ renderExtras();
+ calculate();
+
+ alert("¡Tus precios se guardaron correctamente! ♡");
+}
+
+renderServices();
+renderExtras();
+calculate();
 </script>
-
 </body>
 </html>
