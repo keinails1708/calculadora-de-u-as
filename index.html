@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calculadora de uñas</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f8f3f0;
+        color: #292929;
+    }
+
+    .contenedor {
+        max-width: 500px;
+        margin: 0 auto;
+        padding: 25px 18px 40px;
+    }
+
+    .tarjeta {
+        background: white;
+        border-radius: 22px;
+        padding: 25px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: 0;
+        font-size: 28px;
+        color: #2b2b2b;
+    }
+
+    .subtitulo {
+        text-align: center;
+        color: #777;
+        margin-bottom: 25px;
+    }
+
+    .seccion {
+        margin-top: 22px;
+    }
+
+    .seccion h2 {
+        font-size: 17px;
+        margin-bottom: 12px;
+    }
+
+    label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 0;
+        border-bottom: 1px solid #eee;
+        cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        accent-color: #b88b9b;
+    }
+
+    .precio {
+        color: #777;
+        white-space: nowrap;
+    }
+
+    .cantidad {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 18px;
+        padding: 15px;
+        background: #faf7f5;
+        border-radius: 14px;
+    }
+
+    .cantidad input {
+        width: 70px;
+        padding: 9px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 16px;
+    }
+
+    .resultado {
+        margin-top: 25px;
+        padding: 20px;
+        border-radius: 17px;
+        background: #292929;
+        color: white;
+        text-align: center;
+    }
+
+    .resultado p {
+        margin: 7px 0;
+    }
+
+    .total {
+        font-size: 30px;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 18px;
+        padding: 14px;
+        border: none;
+        border-radius: 13px;
+        background: #b88b9b;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:active {
+        transform: scale(0.98);
+    }
+
+    .nota {
+        text-align: center;
+        font-size: 12px;
+        color: #888;
+        margin-top: 18px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="tarjeta">
+
+        <h1>💅 Calculadora de uñas</h1>
+
+        <div class="subtitulo">
+            Calcula el valor de tu servicio fácilmente
+        </div>
+
+        <div class="seccion">
+
+            <h2>Servicio principal</h2>
+
+            <label>
+                <span>
+                    <input type="checkbox" id="semipermanente" checked>
+                    Semipermanente
+                </span>
+
+                <span class="precio">$50.000</span>
+            </label>
+
+        </div>
+
+
+        <div class="seccion">
+
+            <h2>Extras</h2>
+
+            <label>
+                <span>
+                    <input type="checkbox" class="extra" data-precio="5000">
+                    Retiro de producto
+                </span>
+
+                <span class="precio">$5.000</span>
+            </label>
+
+
+            <label>
+                <span>
+                    <input type="checkbox" class="extra" data-precio="5000">
+                    Francesa
+                </span>
+
+                <span class="precio">$5.000</span>
+            </label>
+
+
+            <label>
+                <span>
+                    <input type="checkbox" class="extra" data-precio="3000">
+                    Diseño sencillo
+                </span>
+
+                <span class="precio">$3.000</span>
+            </label>
+
+
+            <label>
+                <span>
+                    <input type="checkbox" class="extra" data-precio="7000">
+                    Diseño elaborado
+                </span>
+
+                <span class="precio">$7.000</span>
+            </label>
+
+
+            <label>
+                <span>
+                    <input type="checkbox" class="extra" data-precio="5000">
+                    Reparación de uña
+                </span>
+
+                <span class="precio">$5.000</span>
+            </label>
+
+        </div>
+
+
+        <div class="cantidad">
+
+            <span>Cantidad de servicios</span>
+
+            <input
+                type="number"
+                id="cantidad"
+                min="1"
+                value="1"
+            >
+
+        </div>
+
+
+        <div class="resultado">
+
+            <p>Total del servicio</p>
+
+            <div class="total" id="total">
+                $50.000
+            </div>
+
+        </div>
+
+
+        <button onclick="calcular()">
+            Calcular total
+        </button>
+
+
+        <div class="nota">
+            Los precios pueden modificarse directamente en el código.
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function calcular() {
+
+    let precioBase = 50000;
+
+    let cantidad = parseInt(
+        document.getElementById("cantidad").value
+    );
+
+    if (isNaN(cantidad) || cantidad < 1) {
+        cantidad = 1;
+    }
+
+    let extras = 0;
+
+    document.querySelectorAll(".extra").forEach(function(extra) {
+
+        if (extra.checked) {
+            extras += parseInt(extra.dataset.precio);
+        }
+
+    });
+
+    let totalPorServicio = precioBase + extras;
+
+    let totalFinal = totalPorServicio * cantidad;
+
+    document.getElementById("total").innerText =
+        "$" + totalFinal.toLocaleString("es-CO");
+
+}
+
+document.querySelectorAll("input").forEach(function(input) {
+
+    input.addEventListener("change", calcular);
+
+});
+
+document.getElementById("cantidad").addEventListener(
+    "input",
+    calcular
+);
+
+</script>
+
+</body>
+</html>
